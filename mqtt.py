@@ -1,0 +1,117 @@
+"""
+MQTT helper module for the benchmark script.
+
+This module contains the MQTT configuration, helper functions to manage
+the Shelly script that publishes MQTT messages, a Mosquitto server
+launcher, and the async collector that subscribes to the Shelly topic.
+"""
+
+import json
+import asyncio
+from asyncio import CancelledError
+import shutil
+import subprocess
+from datetime import datetime
+from typing import List, Tuple
+import paho.mqtt.client as paho_mqtt
+from shelly import Shelly
+
+shelly_mqtt_script = "mqtt_publish.js"
+mqtt_broker = "localhost"
+mqtt_port = 1883
+mqtt_client_id = "ThePlug"
+mqtt_topic = f"{mqtt_client_id}/power"
+mosquitto_config = "mosquitto-local.conf"
+
+shelly_data: List[Tuple[datetime, float]] = []
+
+
+def initialize_mqtt_script(shelly: Shelly) -> None:
+    """Ensure the Shelly has the MQTT publishing script installed."""
+    try:
+        with open(shelly_mqtt_script, "r") as f:
+            script_code = f.read()
+    except FileNotFoundError:
+        print(f"Script file not found: {shelly_mqtt_script}. Please ensure it exists in the project folder.")
+        return
+    shelly.ensure_script_installed("Mqtt_publish", script_code)
+
+
+async def run_mqtt_server() -> None:
+    """Start a local mosquitto broker to receive the Shelly messages."""
+    mosq = shutil.which("mosquitto")
+    if not mosq:
+        print("Mosquitto broker not found in PATH. Please install mosquitto or ensure 'mosquitto' is on your PATH.")
+        return
+
+    try:
+        process = subprocess.Popen([mosq, '-p', str(mqtt_port), '-c', mosquitto_config])
+    except OSError as e:
+        print(f"Failed to start mosquitto: {e}")
+        return
+
+    print("MQTT server started on port", mqtt_port)
+    try:
+        while True:
+            await asyncio.sleep(1)
+    except CancelledError:
+        print("Shutting down MQTT server...")
+    finally:
+        try:
+            process.terminate()
+            process.wait(timeout=5)
+        except Exception:
+            try:
+                process.kill()
+            except Exception:
+                pass
+        print("MQTT server stopped.")
+
+
+def _on_connect(client, userdata, flags, reason_code, properties):
+    print(f"Connected with result code {reason_code}")
+    client.subscribe(mqtt_topic)
+
+
+def _on_subscribe(client, userdata, mid, reason_code_list, properties):
+    if reason_code_list[0].is_failure:
+        print(f"Broker rejected you subscription: {reason_code_list[0]}")
+    else:
+        print(f"Broker granted the following QoS: {reason_code_list[0].value}")
+
+
+def _on_message(client, userdata, msg):
+    try:
+        power = json.loads(msg.payload.decode()).get("power")
+    except Exception:
+        power = None
+    shelly_data.append((datetime.now(), power))
+    print(f"{msg.topic} {str(power)} W")
+
+
+async def collect_plug_data(benchmark_duration: int):
+    """
+    Connect to the broker, subscribe and collect messages for a duration.
+    Args:
+        benchmark_duration (int): Duration in seconds to collect data.
+    """
+    client = paho_mqtt.Client(paho_mqtt.CallbackAPIVersion.VERSION2)
+    client.on_connect = _on_connect
+    client.on_message = _on_message
+    client.on_subscribe = _on_subscribe
+    try:
+        client.connect(mqtt_broker, mqtt_port, 60)
+    except Exception as e:
+        print(f"Failed to connect to MQTT broker {mqtt_broker}:{mqtt_port}: {e}")
+        return
+
+    print("Collecting data from Shelly plug...")
+    client.loop_start()
+    try:
+        await asyncio.sleep(benchmark_duration)
+    except CancelledError:
+        print("Data collection interrupted.")
+    finally:
+        client.loop_stop()
+        client.disconnect()
+        print("Data collection completed.")
