@@ -1,4 +1,4 @@
-# local_shelly
+# WattAware Shelly Benchmark
 
 ## Purpose
 
