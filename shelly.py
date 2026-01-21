@@ -184,7 +184,12 @@ class Shelly:
         return self.http_post("rpc/Shelly.Reboot")
 
     def ensure_script_installed(self, name: str, code: str) -> None:
-        """Create or update a script called `name` with `code`, enable and start it.
+        """
+        Create or update a script called `name` with `code`, enable and start it.
+
+        Args:
+            name (str): The script name in the Shelly.
+            code (str): The script JavaScript code.
         """
         scripts = self.list_scripts()
         script_id = None
@@ -218,7 +223,8 @@ class Shelly:
         print("Start Script Response:", res)
 
     def setup_mqtt(self, server: str, client_id: str, enable: bool = True) -> dict:
-        """Set the Shelly MQTT server/client_id and reboot if required.
+        """
+        Set the Shelly MQTT server/client_id and reboot if required.
 
         Args:
             server (str): The MQTT server address, typically in the form "host:port".
