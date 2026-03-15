@@ -7,8 +7,9 @@ from datetime import datetime
 import matplotlib.pyplot as plt
 from shelly import Shelly
 import mqtt
+from analysis import analyze_and_plot
 
-benchmark_duration = 20
+benchmark_duration = 600
 
 def get_shelly_ip() -> str:
     """
@@ -79,6 +80,9 @@ async def main():
     plt.ylabel("Power (W)")
     plt.title("Shelly Plug Power Consumption")
     plt.show()
+
+    # Compare measured Shelly data against DB estimates
+    analyze_and_plot(mqtt.shelly_data)
 
 if __name__ == "__main__":
     asyncio.run(main())
