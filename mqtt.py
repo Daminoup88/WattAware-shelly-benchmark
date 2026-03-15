@@ -69,7 +69,6 @@ async def run_mqtt_server() -> None:
 
 
 def _on_connect(client, userdata, flags, reason_code, properties):
-    print(f"Connected with result code {reason_code}")
     client.subscribe(mqtt_topic)
 
 
@@ -85,6 +84,13 @@ def _on_message(client, userdata, msg):
         power = json.loads(msg.payload.decode()).get("power")
     except Exception:
         power = None
+
+    if userdata and isinstance(userdata, dict):
+        first_event = userdata.get("connect_event")
+        loop = userdata.get("loop")
+        if first_event and loop and power is not None:
+            loop.call_soon_threadsafe(first_event.set)
+
     shelly_data.append((datetime.now(), power))
     print(f"{msg.topic} {str(power)} W")
 
@@ -95,7 +101,11 @@ async def collect_plug_data(benchmark_duration: int):
     Args:
         benchmark_duration (int): Duration in seconds to collect data.
     """
+    loop = asyncio.get_running_loop()
+    first_message_received = asyncio.Event()
+
     client = paho_mqtt.Client(paho_mqtt.CallbackAPIVersion.VERSION2)
+    client.user_data_set({"connect_event": first_message_received, "loop": loop})
     client.on_connect = _on_connect
     client.on_message = _on_message
     client.on_subscribe = _on_subscribe
@@ -105,8 +115,18 @@ async def collect_plug_data(benchmark_duration: int):
         print(f"Failed to connect to MQTT broker {mqtt_broker}:{mqtt_port}: {e}")
         return
 
-    print("Collecting data from Shelly plug...")
     client.loop_start()
+
+    print("Establishing connection to the plug...")
+    try:
+        await first_message_received.wait()
+    except CancelledError:
+        print("Connection to the plug failed")
+        client.loop_stop()
+        client.disconnect()
+        return
+
+    print(f"Connection established. Collecting data for {benchmark_duration} seconds...")
     try:
         await asyncio.sleep(benchmark_duration)
     except CancelledError:

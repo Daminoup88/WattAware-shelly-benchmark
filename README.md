@@ -21,6 +21,7 @@ The project automatically installs a script on the Shelly plug to publish power 
 ```
 
 4. Enter the IP address of your Shelly Gen3 S plug when prompted.
+   To set up the plug without the app, you can connect to its wifi network (ShellyPlugSG3-...), connect to http://192.168.33.1/ and add your wifi credentials in the settings. One the plug is connected, copy the IPv4 address and paste it in the benchmark terminal.
 
 Notes:
 - MQTT settings (broker, port, client id, topic, and duration) are in `mqtt.py` and can be adjusted there.
