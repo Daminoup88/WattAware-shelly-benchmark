@@ -3,25 +3,14 @@ Post-collection analysis: snap measured Shelly data to DB estimated entries,
 compute deltas, and display comparison graphs.
 """
 
-import sqlite3
-from datetime import datetime, timezone
+from datetime import datetime
 from typing import List, Tuple
 
 import matplotlib.pyplot as plt
 import matplotlib.dates as mdates
 import numpy as np
 
-DB_PATH = r""
-
-COMPONENT_TABLES = ["cpu_data", "gpu_data", "ram_data", "disk_data", "network_data"]
-
-
-def _datetime_to_epoch_ms(dt: datetime) -> int:
-    return int(dt.timestamp() * 1000)
-
-
-def _epoch_ms_to_datetime(epoch_ms: int) -> datetime:
-    return datetime.fromtimestamp(epoch_ms / 1000.0)
+from benchmark.db import datetime_to_epoch_ms, epoch_ms_to_datetime, fetch_total_and_components
 
 
 def _snap_shelly_to_timestamps(
@@ -42,7 +31,7 @@ def _snap_shelly_to_timestamps(
     if not shelly_data:
         return [0.0] * len(db_timestamps_ms)
 
-    shelly_epochs = [(_datetime_to_epoch_ms(dt), power) for dt, power in shelly_data]
+    shelly_epochs = [(datetime_to_epoch_ms(dt), power) for dt, power in shelly_data]
     shelly_epochs.sort(key=lambda x: x[0])
 
     shelly_times = np.array([t for t, _ in shelly_epochs])
@@ -54,75 +43,6 @@ def _snap_shelly_to_timestamps(
     # Clamp to valid range (before first reading → use first value)
     indices = np.clip(indices, 0, len(shelly_powers) - 1)
     return shelly_powers[indices].tolist()
-
-
-def fetch_db_data(start_ms: int, end_ms: int):
-    """
-    Fetch all per-second DB entries between *start_ms* and *end_ms*.
-
-    Returns:
-        timestamps_ms   - list of epoch-ms values
-        estimated_total - list of estimated total power (W)
-        components      - dict mapping component name → list of power (W)
-    """
-    conn = sqlite3.connect(DB_PATH)
-    c = conn.cursor()
-
-    c.execute(
-        """
-        SELECT t.timestamp, td.total_power_watts
-        FROM timestamp t
-        JOIN total_data td ON t.id = td.timestamp_id
-        WHERE t.period_type = 1
-          AND t.timestamp BETWEEN ? AND ?
-        ORDER BY t.timestamp
-        """,
-        (start_ms, end_ms),
-    )
-    rows = c.fetchall()
-    if not rows:
-        conn.close()
-        return [], [], {}
-
-    timestamps_ms = [r[0] for r in rows]
-    estimated_total = [r[1] for r in rows]
-
-    # Also fetch the timestamp ids for the component queries
-    c.execute(
-        """
-        SELECT t.id, t.timestamp
-        FROM timestamp t
-        WHERE t.period_type = 1
-          AND t.timestamp BETWEEN ? AND ?
-        ORDER BY t.timestamp
-        """,
-        (start_ms, end_ms),
-    )
-    id_rows = c.fetchall()
-    id_to_idx = {row[0]: i for i, row in enumerate(id_rows)}
-    n = len(id_rows)
-
-    components = {}
-    for table in COMPONENT_TABLES:
-        powers = [0.0] * n
-        c.execute(
-            f"""
-            SELECT cd.timestamp_id, cd.total_power_watts
-            FROM {table} cd
-            JOIN timestamp t ON t.id = cd.timestamp_id
-            WHERE t.period_type = 1
-              AND t.timestamp BETWEEN ? AND ?
-            ORDER BY t.timestamp
-            """,
-            (start_ms, end_ms),
-        )
-        for tid, pw in c.fetchall():
-            if tid in id_to_idx:
-                powers[id_to_idx[tid]] = pw if pw is not None else 0.0
-        components[table.replace("_data", "")] = powers
-
-    conn.close()
-    return timestamps_ms, estimated_total, components
 
 
 def _compute_metrics(measured: np.ndarray, estimated: np.ndarray) -> dict:
@@ -165,7 +85,7 @@ def _compute_metrics(measured: np.ndarray, estimated: np.ndarray) -> dict:
     }
 
 
-def analyze_and_plot(shelly_data: List[Tuple[datetime, float]]) -> None:
+def analyze_and_plot(shelly_data: List[Tuple[datetime, float]], db_path: str) -> None:
     """
     Main entry-point called after data collection.
 
@@ -181,13 +101,13 @@ def analyze_and_plot(shelly_data: List[Tuple[datetime, float]]) -> None:
 
     start_dt = shelly_data[0][0]
     end_dt = shelly_data[-1][0]
-    start_ms = _datetime_to_epoch_ms(start_dt)
-    end_ms = _datetime_to_epoch_ms(end_dt)
+    start_ms = datetime_to_epoch_ms(start_dt)
+    end_ms = datetime_to_epoch_ms(end_dt)
 
     print(f"Measurement window: {start_dt:%H:%M:%S} → {end_dt:%H:%M:%S}  "
           f"({(end_ms - start_ms) / 1000:.0f} s)")
 
-    timestamps_ms, estimated_total, components = fetch_db_data(start_ms, end_ms)
+    timestamps_ms, estimated_total, components = fetch_total_and_components(db_path, start_ms, end_ms)
 
     if not timestamps_ms:
         print("No matching per-second entries found in the database for this window.")
@@ -197,7 +117,7 @@ def analyze_and_plot(shelly_data: List[Tuple[datetime, float]]) -> None:
 
     measured = np.array(_snap_shelly_to_timestamps(shelly_data, timestamps_ms))
     estimated = np.array(estimated_total)
-    times = [_epoch_ms_to_datetime(t) for t in timestamps_ms]
+    times = [epoch_ms_to_datetime(t) for t in timestamps_ms]
 
     # --- Metrics ---
     metrics = _compute_metrics(measured, estimated)

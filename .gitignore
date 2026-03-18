@@ -1,4 +1,6 @@
 __pycache__
 .venv
-ip.txt
+config.yaml
 *.cmd
+*.exe
+*.log

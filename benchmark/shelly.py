@@ -89,7 +89,7 @@ class Shelly:
     def create_script(self, name: str) -> Optional[str]:
         """
         Create a new script with the given name.
-        
+
         Args:
             name (str): The name of the script.
         Returns:
@@ -100,7 +100,7 @@ class Shelly:
     def stop_script(self, script_id: str) -> dict:
         """
         Stop a script by its ID.
-        
+
         Args:
             script_id (str): The ID of the script.
         Returns:
@@ -111,7 +111,7 @@ class Shelly:
     def put_script_code(self, script_id: str, code: str) -> dict:
         """
         Update the code of a script by its ID.
-        
+
         Args:
             script_id (str): The ID of the script.
             code (str): The new script javascript code.
@@ -123,7 +123,7 @@ class Shelly:
     def set_script_config(self, script_id: str, config: dict) -> dict:
         """
         Set the configuration of a script by its ID.
-        
+
         Args:
             script_id (str): The ID of the script.
             config (dict): The configuration dictionary.
@@ -146,7 +146,7 @@ class Shelly:
     def get_status(self, id: int = 0) -> dict:
         """
         Get the status of the switch.
-        
+
         Args:
             id (int): The switch ID (default is 0).
         Returns:
@@ -157,7 +157,7 @@ class Shelly:
     def get_mqtt_config(self) -> dict:
         """
         Get the current MQTT configuration.
-        
+
         Returns:
             dict: The MQTT configuration.
         """

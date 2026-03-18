@@ -12,16 +12,19 @@ from asyncio import CancelledError
 import shutil
 import subprocess
 from datetime import datetime
+from pathlib import Path
 from typing import List, Tuple
 import paho.mqtt.client as paho_mqtt
-from shelly import Shelly
+from benchmark.shelly import Shelly
 
-shelly_mqtt_script = "mqtt_publish.js"
+_PROJECT_ROOT = Path(__file__).parent.parent
+_SHELLY_MQTT_SCRIPT = _PROJECT_ROOT / "mqtt_publish.js"
+_MOSQUITTO_CONFIG = _PROJECT_ROOT / "mosquitto-local.conf"
+
 mqtt_broker = "localhost"
 mqtt_port = 1883
 mqtt_client_id = "ThePlug"
 mqtt_topic = f"{mqtt_client_id}/power"
-mosquitto_config = "mosquitto-local.conf"
 
 shelly_data: List[Tuple[datetime, float]] = []
 
@@ -29,10 +32,10 @@ shelly_data: List[Tuple[datetime, float]] = []
 def initialize_mqtt_script(shelly: Shelly) -> None:
     """Ensure the Shelly has the MQTT publishing script installed."""
     try:
-        with open(shelly_mqtt_script, "r") as f:
+        with open(_SHELLY_MQTT_SCRIPT, "r") as f:
             script_code = f.read()
     except FileNotFoundError:
-        print(f"Script file not found: {shelly_mqtt_script}. Please ensure it exists in the project folder.")
+        print(f"Script file not found: {_SHELLY_MQTT_SCRIPT}. Please ensure it exists in the project folder.")
         return
     shelly.ensure_script_installed("Mqtt_publish", script_code)
 
@@ -45,7 +48,7 @@ async def run_mqtt_server() -> None:
         return
 
     try:
-        process = subprocess.Popen([mosq, '-p', str(mqtt_port), '-c', mosquitto_config])
+        process = subprocess.Popen([mosq, '-p', str(mqtt_port), '-c', str(_MOSQUITTO_CONFIG)])
     except OSError as e:
         print(f"Failed to start mosquitto: {e}")
         return
