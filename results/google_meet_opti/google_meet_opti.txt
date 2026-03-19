@@ -1,0 +1,127 @@
+──────────────────────────────────────────────────────────────────────────── Software Benchmark Results ────────────────────────────────────────────────────────────────────────────
+Benchmark: google_meet_opti
+Duration: 3600s (1h 0m 0s)
+DB entries matched: 3597
+Total average power: 45.42 W
+                        Component Averages                         
+            ╷           ╷                                          
+  Component │ Power (W) │ Usage                                    
+ ═══════════╪═══════════╪═════════════════════════════════════════ 
+  CPU       │     28.68 │ 12.01%                                   
+  GPU       │      7.21 │ GPU 24.28% | VRAM 7.77%                  
+  RAM       │      5.00 │ 19.97%                                   
+  DISK      │      3.11 │ R 0.27 MB/s | W 0.39 MB/s | T 0.66 MB/s  
+            ╵           ╵                                          
+                                      Per-Process Averages                                      
+                                       ╷           ╷         ╷         ╷         ╷              
+  Process                              │ Power (W) │ CPU (%) │ GPU (%) │ RAM (%) │ Disk (MB/s)  
+ ══════════════════════════════════════╪═══════════╪═════════╪═════════╪═════════╪═════════════ 
+  firefox.exe                          │     32.51 │    8.41 │   17.67 │    4.47 │       4.163  
+  dwm.exe                              │      2.85 │    0.00 │    7.05 │    0.00 │       0.000  
+  audiodg.exe                          │      2.49 │    0.81 │    0.00 │    0.16 │       0.000  
+  system                               │      1.78 │    0.59 │    0.00 │    0.24 │       0.006  
+  svchost.exe                          │      0.98 │    0.40 │    0.00 │    1.83 │       0.193  
+  wattseal-windows.exe                 │      0.67 │    0.22 │    0.00 │    0.28 │       0.075  
+  msmpeng.exe                          │      0.19 │    0.08 │    0.00 │    0.08 │       0.198  
+  sdxhelper.exe                        │      0.06 │    0.03 │    0.00 │    0.00 │       0.001  
+  windowsterminal.exe                  │      0.05 │    0.01 │    0.01 │    0.03 │       0.000  
+  adobecollabsync.exe                  │      0.04 │    0.01 │    0.00 │    0.03 │       0.003  
+  explorer.exe                         │      0.03 │    0.01 │    0.04 │    0.10 │       0.001  
+  acrocef.exe                          │      0.03 │    0.00 │    0.00 │    0.00 │       0.003  
+  csrss.exe                            │      0.03 │    0.00 │    0.00 │    0.00 │       0.000  
+  gamingservices.exe                   │      0.03 │    0.01 │    0.00 │    0.01 │       0.001  
+  logi_lamparray_service.exe           │      0.02 │    0.01 │    0.00 │    0.00 │       0.000  
+  services.exe                         │      0.02 │    0.01 │    0.00 │    0.01 │       0.000  
+  shellhost.exe                        │      0.02 │    0.01 │    0.00 │    0.02 │       0.000  
+  cxaudiosvc.exe                       │      0.01 │    0.00 │    0.00 │    0.01 │       0.000  
+  msiexec.exe                          │      0.01 │    0.00 │    0.00 │    0.00 │       0.005  
+  vgtray.exe                           │      0.01 │    0.00 │    0.00 │    0.00 │       0.000  
+  lsass.exe                            │      0.01 │    0.00 │    0.00 │    0.01 │       0.000  
+  searchindexer.exe                    │      0.01 │    0.00 │    0.00 │    0.01 │       0.000  
+  nvdisplay.container.exe              │      0.01 │    0.00 │    0.00 │    0.02 │       0.000  
+  runtimebroker.exe                    │      0.01 │    0.00 │    0.00 │    0.02 │       0.000  
+  officeclicktorun.exe                 │      0.01 │    0.00 │    0.00 │    0.01 │       0.001  
+  msedgewebview2.exe                   │      0.00 │    0.00 │    0.00 │    0.06 │       0.000  
+  startmenuexperiencehost.exe          │      0.00 │    0.00 │    0.00 │    0.03 │       0.000  
+  sihost.exe                           │      0.00 │    0.00 │    0.00 │    0.01 │       0.000  
+  mpdefendercoreservice.exe            │      0.00 │    0.00 │    0.00 │    0.01 │       0.001  
+  zoom.exe                             │      0.00 │    0.00 │    0.00 │    0.00 │       0.003  
+  syntpenh.exe                         │      0.00 │    0.00 │    0.00 │    0.00 │       0.000  
+  securityhealthservice.exe            │      0.00 │    0.00 │    0.00 │    0.00 │       0.000  
+  rtkauduservice64.exe                 │      0.00 │    0.00 │    0.00 │    0.01 │       0.000  
+  registry                             │      0.00 │    0.00 │    0.00 │    0.01 │       0.007  
+  spoolsv.exe                          │      0.00 │    0.00 │    0.00 │    0.00 │       0.000  
+  iastordatamgrsvc.exe                 │      0.00 │    0.00 │    0.00 │    0.01 │       0.000  
+  appactions.exe                       │      0.00 │    0.00 │    0.00 │    0.01 │       0.000  
+  textinputhost.exe                    │      0.00 │    0.00 │    0.00 │    0.02 │       0.000  
+  touchpointanalyticsclientservice.exe │      0.00 │    0.00 │    0.00 │    0.01 │       0.000  
+  taskhostw.exe                        │      0.00 │    0.00 │    0.00 │    0.00 │       0.000  
+  wslservice.exe                       │      0.00 │    0.00 │    0.00 │    0.00 │       0.000  
+  zeroconfigservice.exe                │      0.00 │    0.00 │    0.00 │    0.00 │       0.000  
+  searchhost.exe                       │      0.00 │    0.00 │    0.00 │    0.02 │       0.000  
+  sysinfocap.exe                       │      0.00 │    0.00 │    0.00 │    0.03 │       0.000  
+  microsoftstartfeedprovider.exe       │      0.00 │    0.00 │    0.00 │    0.01 │       0.000  
+  vmms.exe                             │      0.00 │    0.00 │    0.00 │    0.01 │       0.000  
+  updater.exe                          │      0.00 │    0.00 │    0.00 │    0.00 │       0.000  
+  apphelpercap.exe                     │      0.00 │    0.00 │    0.00 │    0.00 │       0.000  
+  backgroundtaskhost.exe               │      0.00 │    0.00 │    0.00 │    0.00 │       0.000  
+  ctfmon.exe                           │      0.00 │    0.00 │    0.00 │    0.01 │       0.000  
+  python.exe                           │      0.00 │    0.00 │    0.00 │    0.01 │       0.000  
+  hpjumpstartbridge.exe                │      0.00 │    0.00 │    0.00 │    0.00 │       0.000  
+  bridgecommunication.exe              │      0.00 │    0.00 │    0.00 │    0.00 │       0.002  
+  openconsole.exe                      │      0.00 │    0.00 │    0.00 │    0.00 │       0.000  
+  iastoricon.exe                       │      0.00 │    0.00 │    0.00 │    0.01 │       0.000  
+  securityhealthsystray.exe            │      0.00 │    0.00 │    0.00 │    0.00 │       0.000  
+  sppsvc.exe                           │      0.00 │    0.00 │    0.00 │    0.00 │       0.000  
+  gameinputsvc.exe                     │      0.00 │    0.00 │    0.00 │    0.00 │       0.000  
+  vssvc.exe                            │      0.00 │    0.00 │    0.00 │    0.00 │       0.000  
+  useroobebroker.exe                   │      0.00 │    0.00 │    0.00 │    0.00 │       0.000  
+  smartscreen.exe                      │      0.00 │    0.00 │    0.00 │    0.00 │       0.000  
+  searchprotocolhost.exe               │      0.00 │    0.00 │    0.00 │    0.00 │       0.000  
+  dllhost.exe                          │      0.00 │    0.00 │    0.00 │    0.00 │       0.000  
+  xtuservice.exe                       │      0.00 │    0.00 │    0.00 │    0.02 │       0.000  
+  wudfhost.exe                         │      0.00 │    0.00 │    0.00 │    0.00 │       0.000  
+  wmiprvse.exe                         │      0.00 │    0.00 │    0.00 │    0.00 │       0.000  
+  wlanext.exe                          │      0.00 │    0.00 │    0.00 │    0.00 │       0.000  
+  winlogon.exe                         │      0.00 │    0.00 │    0.00 │    0.00 │       0.000  
+  wininit.exe                          │      0.00 │    0.00 │    0.00 │    0.00 │       0.000  
+  widgetservice.exe                    │      0.00 │    0.00 │    0.00 │    0.00 │       0.000  
+  widgetboard.exe                      │      0.00 │    0.00 │    0.00 │    0.00 │       0.000  
+  vmcompute.exe                        │      0.00 │    0.00 │    0.00 │    0.00 │       0.000  
+  unsecapp.exe                         │      0.00 │    0.00 │    0.00 │    0.00 │       0.000  
+  syntpenhservice.exe                  │      0.00 │    0.00 │    0.00 │    0.00 │       0.000  
+  synaudsrv.exe                        │      0.00 │    0.00 │    0.00 │    0.00 │       0.000  
+  smss.exe                             │      0.00 │    0.00 │    0.00 │    0.00 │       0.000  
+  rstmwservice.exe                     │      0.00 │    0.00 │    0.00 │    0.00 │       0.000  
+  regsrvc.exe                          │      0.00 │    0.00 │    0.00 │    0.00 │       0.000  
+  omencap.exe                          │      0.00 │    0.00 │    0.00 │    0.00 │       0.000  
+  nissrv.exe                           │      0.00 │    0.00 │    0.00 │    0.00 │       0.000  
+  networkcap.exe                       │      0.00 │    0.00 │    0.00 │    0.00 │       0.000  
+  net1.exe                             │      0.00 │    0.00 │    0.00 │    0.00 │       0.000  
+  net.exe                              │      0.00 │    0.00 │    0.00 │    0.00 │       0.000  
+  mousocoreworker.exe                  │      0.00 │    0.00 │    0.00 │    0.00 │       0.000  
+  memory compression                   │      0.00 │    0.00 │    0.00 │    0.00 │       0.000  
+  lockapp.exe                          │      0.00 │    0.00 │    0.00 │    0.00 │       0.000  
+  lms.exe                              │      0.00 │    0.00 │    0.00 │    0.00 │       0.000  
+  lm__bdsvc.exe                        │      0.00 │    0.00 │    0.00 │    0.00 │       0.000  
+  jhi_service.exe                      │      0.00 │    0.00 │    0.00 │    0.00 │       0.000  
+  ibtsiva.exe                          │      0.00 │    0.00 │    0.00 │    0.00 │       0.000  
+  hpwmisvc.exe                         │      0.00 │    0.00 │    0.00 │    0.00 │       0.000  
+  hpcommrecovery.exe                   │      0.00 │    0.00 │    0.00 │    0.00 │       0.000  
+  gamingservicesnet.exe                │      0.00 │    0.00 │    0.00 │    0.00 │       0.000  
+  fontdrvhost.exe                      │      0.00 │    0.00 │    0.00 │    0.00 │       0.000  
+  evteng.exe                           │      0.00 │    0.00 │    0.00 │    0.00 │       0.000  
+  esif_uf.exe                          │      0.00 │    0.00 │    0.00 │    0.00 │       0.000  
+  dtsapo3service.exe                   │      0.00 │    0.00 │    0.00 │    0.00 │       0.000  
+  diagscap.exe                         │      0.00 │    0.00 │    0.00 │    0.01 │       0.000  
+  dashost.exe                          │      0.00 │    0.00 │    0.00 │    0.00 │       0.000  
+  crossdeviceresume.exe                │      0.00 │    0.00 │    0.00 │    0.01 │       0.000  
+  crashhelper.exe                      │      0.00 │    0.00 │    0.00 │    0.00 │       0.000  
+  conhost.exe                          │      0.00 │    0.00 │    0.00 │    0.00 │       0.000  
+  cmd.exe                              │      0.00 │    0.00 │    0.00 │    0.00 │       0.000  
+  clipup.exe                           │      0.00 │    0.00 │    0.00 │    0.00 │       0.000  
+  braveupdate.exe                      │      0.00 │    0.00 │    0.00 │    0.00 │       0.000  
+  armsvc.exe                           │      0.00 │    0.00 │    0.00 │    0.00 │       0.000  
+  aggregatorhost.exe                   │      0.00 │    0.00 │    0.00 │    0.00 │       0.000  
+                                       │      0.00 │    0.00 │    0.00 │    0.00 │       0.000  
+                                       ╵           ╵         ╵         ╵         ╵              
