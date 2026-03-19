@@ -15,13 +15,24 @@ The project automatically installs a script on the Shelly plug to publish power 
 
 2. Ensure Mosquitto is installed and available on your PATH (the benchmark will try to launch it automatically).
 
-3. Run the benchmark:
+3. Run the benchmark.
+
+### Full plug benchmark (Shelly + DB estimate comparison)
 ```sh
-   python benchmark.py
+python -m benchmark plug
 ```
 
-4. Enter the IP address of your Shelly Gen3 S plug when prompted.
-   To set up the plug without the app, you can connect to its wifi network (ShellyPlugSG3-...), connect to http://192.168.33.1/ and add your wifi credentials in the settings. One the plug is connected, copy the IPv4 address and paste it in the benchmark terminal.
+### Software-only benchmark (WattSeal + DB)
+```sh
+python -m benchmark software
+```
+
+When running the software benchmark, you can customize the output folder name using `--name` (default is `software_run`) and the duration with `--duration`.
+
+By default, benchmark outputs (reports + plots) are written under `results/<run_name>/`.
+
+4. Enter the IP address of your Shelly Gen3 S plug when prompted (plug benchmark only).
+   To set up the plug without the app, you can connect to its wifi network (ShellyPlugSG3-...), connect to http://192.168.33.1/ and add your wifi credentials in the settings. Once the plug is connected, copy the IPv4 address and paste it in the benchmark terminal.
 
 Notes:
 - MQTT settings (broker, port, client id, topic, and duration) are in `mqtt.py` and can be adjusted there.
