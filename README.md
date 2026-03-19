@@ -1,4 +1,4 @@
-# WattAware Shelly Benchmark
+# WattSeal Shelly Benchmark
 
 ## Purpose
 
